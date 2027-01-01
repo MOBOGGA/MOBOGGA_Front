@@ -11,51 +11,44 @@ import {
   useServerStatus,
 } from "./contexts/ServerStatusContext";
 import useAuthStore from "./stores/authStore";
-
-import Landing from "./pages/Landing";
-import ComingSoon from "./pages/ComingSoon"; // Assuming this is the correct path for the Coming Soon page
-import Main from "./pages/Main";
-
-import ShowDetail from "./pages/ShowDetail";
-import EntertainDetail from "./pages/EntertainDetail";
-
-import Login from "./pages/Login";
-import Logout from "./pages/Logout";
-
-import Clubs from "./pages/Clubs";
-import ClubDetail from "./pages/ClubDetail";
-
-import Recruiting from "./pages/Recruiting";
-import RecruitingDetail from "./pages/RecruitingDetail";
-
-import Mypage from "./pages/Mypage";
-import UpdateProfile from "./pages/UpdateProfile";
-
-import ManagerMypage from "./pages/Manager/ManagerMypage";
-import ManagerUpdateProfile from "./pages/Manager/ManagerUpdateProfile";
-import ManagerUpdateClub from "./pages/Manager/ManagerUpdateClub"; // Assuming this is the correct path for the manager update club page
-import ManagerHolderList from "./pages/Manager/ManagerHolderList";
-import ManagerShowpage from "./pages/Manager/ManagerShowpage";
-import ManagerEntertainpage from "./pages/Manager/ManagerEntertainpage";
-import ManagerRecruitingpage from "./pages/Manager/ManagerRecruitingpage";
-
-import AddInfo from "./pages/AddInfo";
-import Loading from "./pages/Loading";
-import OAuthCallback from "./pages/OAuthCallback";
-import Error404 from "./pages/Error404";
-
-import CreateRecruiting from "./pages/CreateRecruiting";
-import CreateEntertain from "./pages/CreateEntertain";
-import CreateShow from "./pages/CreateShow";
-import EditRecruiting from "./pages/EditRecruiting";
-import EditEntertain from "./pages/EditEntertain";
-import EditShow from "./pages/EditShow";
-import ManageClubDetail from "./pages/ManageClubDetail";
-
-import FAQ from "./pages/FAQ";
+import lazyPage from "./utils/lazyPage";
+import PageLoader from "./components/PageLoader";
 
 import "./App.css";
 import ScrollToTop from "./components/ScrollToTop";
+
+// 페이지는 접속할 때 나눠서 받는다
+const Landing = lazyPage(() => import("./pages/Landing"));
+const Main = lazyPage(() => import("./pages/Main"));
+const ShowDetail = lazyPage(() => import("./pages/ShowDetail"));
+const EntertainDetail = lazyPage(() => import("./pages/EntertainDetail"));
+const Login = lazyPage(() => import("./pages/Login"));
+const Logout = lazyPage(() => import("./pages/Logout"));
+const Clubs = lazyPage(() => import("./pages/Clubs"));
+const ClubDetail = lazyPage(() => import("./pages/ClubDetail"));
+const Recruiting = lazyPage(() => import("./pages/Recruiting"));
+const RecruitingDetail = lazyPage(() => import("./pages/RecruitingDetail"));
+const Mypage = lazyPage(() => import("./pages/Mypage"));
+const UpdateProfile = lazyPage(() => import("./pages/UpdateProfile"));
+const ManagerMypage = lazyPage(() => import("./pages/Manager/ManagerMypage"));
+const ManagerUpdateProfile = lazyPage(() => import("./pages/Manager/ManagerUpdateProfile"));
+const ManagerUpdateClub = lazyPage(() => import("./pages/Manager/ManagerUpdateClub"));
+const ManagerHolderList = lazyPage(() => import("./pages/Manager/ManagerHolderList"));
+const ManagerShowpage = lazyPage(() => import("./pages/Manager/ManagerShowpage"));
+const ManagerEntertainpage = lazyPage(() => import("./pages/Manager/ManagerEntertainpage"));
+const ManagerRecruitingpage = lazyPage(() => import("./pages/Manager/ManagerRecruitingpage"));
+const AddInfo = lazyPage(() => import("./pages/AddInfo"));
+const Loading = lazyPage(() => import("./pages/Loading"));
+const OAuthCallback = lazyPage(() => import("./pages/OAuthCallback"));
+const Error404 = lazyPage(() => import("./pages/Error404"));
+const CreateRecruiting = lazyPage(() => import("./pages/CreateRecruiting"));
+const CreateEntertain = lazyPage(() => import("./pages/CreateEntertain"));
+const CreateShow = lazyPage(() => import("./pages/CreateShow"));
+const EditRecruiting = lazyPage(() => import("./pages/EditRecruiting"));
+const EditEntertain = lazyPage(() => import("./pages/EditEntertain"));
+const EditShow = lazyPage(() => import("./pages/EditShow"));
+const ManageClubDetail = lazyPage(() => import("./pages/ManageClubDetail"));
+const FAQ = lazyPage(() => import("./pages/FAQ"));
 
 // 로케이션에 따라 헤더/푸터 조건부 렌더링
 function LayoutContent() {
@@ -91,62 +84,64 @@ function LayoutContent() {
       <Header />
       <main>
         <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/main" element={<Main />} />
-          <Route path="/show/experience" element={<Main />} />
-          <Route path="/show/street" element={<Main />} />
-          <Route path="/show/food" element={<Main />} />
-          <Route path="/show/worship" element={<Main />} />
-          <Route path="/show/:showId" element={<ShowDetail />} />
-          <Route path="/entertain/:id" element={<EntertainDetail />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/logout" element={<Logout />} />
-          <Route path="/clubs" element={<Clubs />} />
-          <Route path="/clubs/:id" element={<ClubDetail />} />
-          <Route path="/recruiting" element={<Recruiting />} />
-          <Route
-            path="/recruiting/:recruitingId"
-            element={<RecruitingDetail />}
-          />
-          <Route path="/mypage" element={<Mypage />} />
-          <Route path="/mypage/update" element={<UpdateProfile />} />
-          <Route path="/manager/mypage" element={<ManagerMypage />} />
-          <Route
-            path="/manager/mypage/update"
-            element={<ManagerUpdateProfile />}
-          />
-          <Route path="/manager/club/update" element={<ManagerUpdateClub />} />
+        <PageLoader pathname={location.pathname}>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/main" element={<Main />} />
+            <Route path="/show/experience" element={<Main />} />
+            <Route path="/show/street" element={<Main />} />
+            <Route path="/show/food" element={<Main />} />
+            <Route path="/show/worship" element={<Main />} />
+            <Route path="/show/:showId" element={<ShowDetail />} />
+            <Route path="/entertain/:id" element={<EntertainDetail />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/logout" element={<Logout />} />
+            <Route path="/clubs" element={<Clubs />} />
+            <Route path="/clubs/:id" element={<ClubDetail />} />
+            <Route path="/recruiting" element={<Recruiting />} />
+            <Route
+              path="/recruiting/:recruitingId"
+              element={<RecruitingDetail />}
+            />
+            <Route path="/mypage" element={<Mypage />} />
+            <Route path="/mypage/update" element={<UpdateProfile />} />
+            <Route path="/manager/mypage" element={<ManagerMypage />} />
+            <Route
+              path="/manager/mypage/update"
+              element={<ManagerUpdateProfile />}
+            />
+            <Route path="/manager/club/update" element={<ManagerUpdateClub />} />
 
-          <Route
-            path="/manager/holder/:scheduleId"
-            element={<ManagerHolderList />}
-          />
-          <Route path="/manager/show" element={<ManagerShowpage />} />
-          <Route path="/manager/entertain" element={<ManagerEntertainpage />} />
-          <Route
-            path="/manager/recruiting"
-            element={<ManagerRecruitingpage />}
-          />
+            <Route
+              path="/manager/holder/:scheduleId"
+              element={<ManagerHolderList />}
+            />
+            <Route path="/manager/show" element={<ManagerShowpage />} />
+            <Route path="/manager/entertain" element={<ManagerEntertainpage />} />
+            <Route
+              path="/manager/recruiting"
+              element={<ManagerRecruitingpage />}
+            />
 
-          <Route path="/add-info" element={<AddInfo />} />
-          <Route path="/loading" element={<Loading />} />
-          <Route path="/login/oauth2/code/google" element={<OAuthCallback />} />
-          <Route path="/404" element={<Error404 />} />
-          <Route path="/faq" element={<FAQ />} />
+            <Route path="/add-info" element={<AddInfo />} />
+            <Route path="/loading" element={<Loading />} />
+            <Route path="/login/oauth2/code/google" element={<OAuthCallback />} />
+            <Route path="/404" element={<Error404 />} />
+            <Route path="/faq" element={<FAQ />} />
 
-          <Route path="/recruiting/create" element={<CreateRecruiting />} />
-          <Route path="/show/create" element={<CreateShow />} />
-          <Route path="/entertain/create" element={<CreateEntertain />} />
+            <Route path="/recruiting/create" element={<CreateRecruiting />} />
+            <Route path="/show/create" element={<CreateShow />} />
+            <Route path="/entertain/create" element={<CreateEntertain />} />
 
-          <Route
-            path="/edit/recruiting/:recruitingId"
-            element={<EditRecruiting />}
-          />
-          <Route path="/edit/entertain/:id" element={<EditEntertain />} />
-          <Route path="/edit/show/:id" element={<EditShow />} />
-          <Route path="/manager/club/:id" element={<ManageClubDetail />} />
-        </Routes>
+            <Route
+              path="/edit/recruiting/:recruitingId"
+              element={<EditRecruiting />}
+            />
+            <Route path="/edit/entertain/:id" element={<EditEntertain />} />
+            <Route path="/edit/show/:id" element={<EditShow />} />
+            <Route path="/manager/club/:id" element={<ManageClubDetail />} />
+          </Routes>
+        </PageLoader>
       </main>
       <Footer />
 
