@@ -9,6 +9,7 @@ import INSTA from "../assets/recruitingDetail/instagram.svg";
 import YOUTUBE from "../assets/recruitingDetail/youtube.svg";
 import KAKAO from "../assets/recruitingDetail/kakao.svg";
 import axios from "axios";
+import { openExternalUrl, renderWithLineBreaks } from "../utils/renderText";
 
 import MobileRecruitingDetail from "../components/Mobile/MobileRecruitingDetail";
 
@@ -34,7 +35,9 @@ function RecruitingDetail() {
     navigate(-1); // 이전 페이지로 이동
   };
   const navigateToApplypage = () => {
-    window.open(recruiting.applicationUrl);
+    if (!openExternalUrl(recruiting.applicationUrl)) {
+      alert("지원 링크가 올바르지 않습니다.");
+    }
   };
   const navigateToClubDetail = (clubId) => {
     navigate(`/clubs/${clubId}`); // 동아리 상세 페이지로 이동
@@ -208,15 +211,11 @@ function RecruitingDetail() {
                       <div className={styles.recruite_left_cont}>
                         <span
                           className={styles.clubDetailText}
-                          dangerouslySetInnerHTML={{
-                            __html: recruiting.introductionLetter
-                              ? recruiting.introductionLetter
-                                  .replace(/\n\n\n\n/g, "<br /><br /><br />")
-                                  .replace(/\n\n/g, "<br /><br />")
-                                  .replace(/\n/g, "<br />")
-                              : "소개 정보 없음",
-                          }}
-                        />
+                        >
+                          {renderWithLineBreaks(
+                            recruiting?.introductionLetter || "소개 정보 없음"
+                          )}
+                        </span>
                       </div>
                     </div>
 
