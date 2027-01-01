@@ -12,10 +12,13 @@ import LINK from "../assets/icons/linkicons.svg";
 function EditEntertain() {
   const navigate = useNavigate();
   const { id } = useParams();
-  const { isLoggedIn, user, token } = useAuthStore();
+  const { isLoggedIn, user, token, isLoading: authLoading } = useAuthStore();
 
   // 권한 체크
   useEffect(() => {
+    // 새로고침 직후에는 사용자 정보를 불러오는 중이므로 기다린다
+    if (authLoading) return;
+
     if (!isLoggedIn || !token) {
       alert("로그인이 필요합니다.");
       navigate("/login");
@@ -28,7 +31,7 @@ function EditEntertain() {
       navigate("/");
       return;
     }
-  }, [isLoggedIn, token, user, navigate]);
+  }, [authLoading, isLoggedIn, token, user, navigate]);
 
   const [name, setName] = useState("");
   const [poster, setPoster] = useState(null); // 새로 업로드한 파일
