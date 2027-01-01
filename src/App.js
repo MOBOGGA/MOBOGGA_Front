@@ -52,15 +52,10 @@ import EditEntertain from "./pages/EditEntertain";
 import EditShow from "./pages/EditShow";
 import ManageClubDetail from "./pages/ManageClubDetail";
 
-import KakaoLinkButton from "./components/Mypage/KakaoLinkButton";
-import TossAppLauncher from "./components/Mypage/TossAppLauncher";
-
 import FAQ from "./pages/FAQ";
 
 import "./App.css";
 import ScrollToTop from "./components/ScrollToTop";
-
-import SeatTest from "./pages/SeatTest";
 
 // 로케이션에 따라 헤더/푸터 조건부 렌더링
 function LayoutContent() {
@@ -151,9 +146,6 @@ function LayoutContent() {
           <Route path="/edit/entertain/:id" element={<EditEntertain />} />
           <Route path="/edit/show/:id" element={<EditShow />} />
           <Route path="/manager/club/:id" element={<ManageClubDetail />} />
-          <Route path="/kakaolinktest" element={<KakaoLinkButton />} />
-          <Route path="/tosslinktest" element={<TossAppLauncher />} />
-          <Route path="/seattest" element={<SeatTest />} />
         </Routes>
       </main>
       <Footer />

@@ -173,7 +173,6 @@ function CreateShow() {
         seatTicket: s.seatTicket,
       })),
     };
-    console.log("최종 requestData:", requestData);
 
     // 3) FormData (파트명 정확히: poster / request / qr)
     const formData = new FormData();

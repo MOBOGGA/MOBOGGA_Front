@@ -61,7 +61,6 @@ src/
 ├── styles/           # 전역 스타일
 └── utils/            # 유틸리티 함수
     ├── apiClient.js      # API 클라이언트
-    ├── tokenManager.js   # 토큰 관리
     └── security.js       # 보안 관련
 ```
 

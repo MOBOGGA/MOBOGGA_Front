@@ -25,7 +25,7 @@ export const labelToRow = (label) => {
 
 // id -> "A2" 형태로 변환할 때 쓰는 함수
 // 1) 한개일때는
-// idToCode(14); 이렇게 사용, seatTest 참고
+// idToCode(14); 이렇게 사용
 
 // 2) 여러개일때는
 // selectedSeatIds 배열 안에 인덱스번호가 들어있을 때
@@ -42,7 +42,7 @@ export function idToCode(id, cols = COLS) {
 }
 
 // "A2"/"d5" -> id
-// codeToId("d5"); 이렇게 사용, seatTest 참고
+// codeToId("d5"); 이렇게 사용
 export function codeToId(code, cols = COLS) {
   const m = String(code).trim().toUpperCase().match(/^([A-Z])\s*(\d{1,2})$/);
   if (!m) return null;
