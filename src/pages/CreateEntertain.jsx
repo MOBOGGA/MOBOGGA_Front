@@ -76,7 +76,7 @@ function CreateEntertain() {
   //모든 입력란을 받아야 submit 가능 + 빈칸이 어디인지 알려줌
   const makeEntertain = async () => {
     // 권한 체크
-    if (!isLoggedIn || !isManager) {
+    if (!isLoggedIn || !isManager()) {
       alert("로그인이 필요하거나 권한이 없습니다.");
       navigate("/login");
       return;

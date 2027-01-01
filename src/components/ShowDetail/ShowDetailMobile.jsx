@@ -19,6 +19,8 @@ function ShowDetailMobile() {
   // eslint-disable-next-line
   const [selectedSch, setSelectedSch] = useState(null);
   const [isDisable, setIsDisable] = useState(false);
+  const [isReserving, setIsReserving] = useState(false);
+  const isReservingRef = useRef(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [open, setOpen] = useState(false);
@@ -129,6 +131,11 @@ function ShowDetailMobile() {
       wishToPurchaseTickets: getCounts(selectedSch),
     };
 
+    // 요청이 끝나기 전에 다시 누르면 예매가 중복되므로 막는다
+    if (isReservingRef.current) return;
+    isReservingRef.current = true;
+    setIsReserving(true);
+
     try {
       await apiClient.post("/show/detail/reservation", requestData);
 
@@ -139,6 +146,9 @@ function ShowDetailMobile() {
       // reservation failed -- show fail modal
       setOpen(false);
       setFailModalOpen(true);
+    } finally {
+      isReservingRef.current = false;
+      setIsReserving(false);
     }
   };
 
@@ -508,6 +518,7 @@ function ShowDetailMobile() {
                   <button
                     className={styles.modal_reserv_Btn}
                     onClick={handleReser}
+                    disabled={isReserving}
                   >
                     확인
                   </button>

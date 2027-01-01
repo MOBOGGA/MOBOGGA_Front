@@ -17,7 +17,13 @@ import {
 function ManagerHolderList() {
   const { scheduleId } = useParams();
   const navigate = useNavigate();
-  const { user, isLoggedIn, isManager, token, authLoading } = useAuthStore();
+  const {
+    user,
+    isLoggedIn,
+    isManager,
+    token,
+    isLoading: authLoading,
+  } = useAuthStore();
 
   const [holderData, setHolderData] = useState({
     title: "",
