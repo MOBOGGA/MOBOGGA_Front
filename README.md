@@ -82,6 +82,9 @@ cd mobogga_front
 # 의존성 설치
 npm install
 
+# 환경변수 파일 만들기
+cp .env.example .env
+
 # 개발 서버 실행
 npm start
 
@@ -93,6 +96,20 @@ npm test
 ```
 
 개발 서버는 기본적으로 [http://localhost:3000](http://localhost:3000)에서 실행됩니다.
+
+### 환경변수
+
+| 이름 | 설명 |
+| --- | --- |
+| `REACT_APP_API_URL` | 백엔드 주소. 로컬은 `http://localhost:8080/test` |
+| `REACT_APP_GOOGLE_AUTH_CLIENT_ID` | 구글 로그인 client ID. 백엔드의 `GOOGLE_CLIENT_ID`와 같은 값 |
+| `REACT_APP_GOOGLE_AUTH_REDIRECT_URI` | 구글 로그인 후 돌아올 주소. 로컬은 `http://localhost:3000/loading` (구글 콘솔에 등록된 주소와 정확히 같아야 함) |
+
+### 백엔드 연결
+
+백엔드 레포 `MOBOGGA_Back_test`의 README대로 로컬 백엔드를 먼저 실행합니다. 로컬 DB는 처음에 비어 있어 목록이 빈 화면으로 나옵니다.
+
+운영 API에 연결하면 등록·수정·예매가 실제 데이터에 반영되므로, 쓰기 작업은 로컬 백엔드로 확인합니다.
 
 ## 🌐 주요 페이지
 
@@ -171,7 +188,9 @@ npm test -- --coverage
 이름_타입/#이슈번호 → 대상브랜치
 ```
 
-예: `Hani_Style/#1 -> dev`
+예: `Hani_Style/#1 -> main`
+
+`main`에서 브랜치를 만들고 `main`으로 PR을 올립니다. `dev`는 오래된 브랜치라 사용하지 않습니다.
 
 ## 🤝 기여하기
 
