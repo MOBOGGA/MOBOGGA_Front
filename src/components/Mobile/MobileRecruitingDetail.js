@@ -8,6 +8,7 @@ import kakao from "../../assets/icons/k.svg";
 import RecruitingEndModal from "../Mobile/RecruitingEnd";
 
 import { useNavigate } from "react-router-dom";
+import { openExternalUrl, renderWithLineBreaks } from "../../utils/renderText";
 
 function MobileRecruitingDetail({ recruiting = {} }) {
   const navigate = useNavigate();
@@ -37,7 +38,9 @@ function MobileRecruitingDetail({ recruiting = {} }) {
     }
     
     if (recruiting.applicationUrl) {
-      window.open(recruiting.applicationUrl, "_blank");
+      if (!openExternalUrl(recruiting.applicationUrl)) {
+        alert("지원 링크가 올바르지 않습니다.");
+      }
     } else {
       alert("지원 링크가 없습니다.");
     }
@@ -114,15 +117,11 @@ function MobileRecruitingDetail({ recruiting = {} }) {
           <div className={styles.clubDetailTexts}>
             <span
               className={styles.clubDetailText}
-              dangerouslySetInnerHTML={{
-                __html: recruiting.introductionLetter
-                  ? recruiting.introductionLetter
-                      .replace(/\n\n\n\n/g, "<br /><br /><br />")
-                      .replace(/\n\n/g, "<br /><br />")
-                      .replace(/\n/g, "<br />")
-                  : "소개 정보 없음",
-              }}
-            />
+            >
+              {renderWithLineBreaks(
+                recruiting?.introductionLetter || "소개 정보 없음"
+              )}
+            </span>
           </div>
 
           <span className={styles.contentTitle}>카테고리</span>
@@ -150,41 +149,29 @@ function MobileRecruitingDetail({ recruiting = {} }) {
           <span className={styles.contentTitle}>활동내용</span>
           <span
             className={styles.contentText}
-            dangerouslySetInnerHTML={{
-              __html: recruiting?.content
-                ? recruiting.content
-                    .replace(/\n\n\n\n/g, "<br /><br /><br />")
-                    .replace(/\n\n/g, "<br /><br />")
-                    .replace(/\n/g, "<br />")
-                : "활동내용 정보 없음",
-            }}
-          />
+          >
+            {renderWithLineBreaks(
+              recruiting?.content || "활동내용 정보 없음"
+            )}
+          </span>
 
           <span className={styles.contentTitle}>지원자격</span>
           <span
             className={styles.contentText}
-            dangerouslySetInnerHTML={{
-              __html: recruiting?.eligibility
-                ? recruiting.eligibility
-                    .replace(/\n\n\n\n/g, "<br /><br /><br />")
-                    .replace(/\n\n/g, "<br /><br />")
-                    .replace(/\n/g, "<br />")
-                : "지원자격 정보 없음",
-            }}
-          />
+          >
+            {renderWithLineBreaks(
+              recruiting?.eligibility || "지원자격 정보 없음"
+            )}
+          </span>
 
           <span className={styles.contentTitle}>면접안내</span>
           <span
             className={styles.contentText}
-            dangerouslySetInnerHTML={{
-              __html: recruiting?.notice
-                ? recruiting.notice
-                    .replace(/\n\n\n\n/g, "<br /><br /><br />")
-                    .replace(/\n\n/g, "<br /><br />")
-                    .replace(/\n/g, "<br />")
-                : "면접안내 정보 없음",
-            }}
-          />
+          >
+            {renderWithLineBreaks(
+              recruiting?.notice || "면접안내 정보 없음"
+            )}
+          </span>
 
           <span className={styles.contentTitle}>문의</span>
           <span className={styles.contentText}>
