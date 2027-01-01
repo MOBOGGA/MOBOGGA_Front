@@ -55,12 +55,15 @@ function ManagerShowpage() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    // 새로고침 직후에는 사용자 정보를 불러오는 중이므로 기다린다
+    if (authLoading) return;
+
     // 토큰과 역할 확인
     if (!token || (!isLoggedIn && isManagerUser) || userRole !== "ROLE_CLUB") {
       navigate("/login", { replace: true });
       return;
     }
-  }, [token, userRole, navigate, isLoggedIn, isManagerUser]);
+  }, [authLoading, token, userRole, navigate, isLoggedIn, isManagerUser]);
 
   const handleTokenExpired = () => {
     // token expired handler invoked (debug logs removed)

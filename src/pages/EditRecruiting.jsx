@@ -184,9 +184,10 @@ function CreateRecruiting() {
   // 6) 리크루팅 정보 불러오기
 
   useEffect(() => {
+    // 새로고침하면 로그인 확인이 끝난 뒤에 불러온다
     getRecruiting();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [recruitingId]);
+  }, [recruitingId, isLoggedIn]);
 
   // 7) 리크루팅 수정 put 요청
   const handleSubmit = async () => {
