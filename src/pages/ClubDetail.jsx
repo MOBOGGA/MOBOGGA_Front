@@ -44,7 +44,7 @@ function ClubDetail() {
       setError(null);
 
       const res = await axios.get(
-        `${process.env.REACT_APP_API_URL}/club/detail/${id}`
+        `${import.meta.env.REACT_APP_API_URL}/club/detail/${id}`
       );
 
       setClub(res.data);

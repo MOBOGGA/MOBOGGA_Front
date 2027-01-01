@@ -5,7 +5,7 @@ import useAuthStore from "../stores/authStore";
 const sendAccessTokenToBackend = async (idToken, navigate) => {
   try {
     // 환경변수 체크
-    if (!process.env.REACT_APP_API_URL) {
+    if (!import.meta.env.REACT_APP_API_URL) {
       throw new Error(
         "API URL이 설정되지 않았습니다. 환경변수를 확인해주세요."
       );

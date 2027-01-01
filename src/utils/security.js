@@ -7,10 +7,10 @@ export const SECURITY_CONFIG = {
   SESSION_TIMEOUT: 60,
 
   // 개발자 도구 감지 (프로덕션에서만 활성화)
-  DETECT_DEV_TOOLS: process.env.NODE_ENV === "production",
+  DETECT_DEV_TOOLS: import.meta.env.PROD,
 
   // 토큰 암호화 키 (실제 프로덕션에서는 환경변수 사용)
-  ENCRYPTION_KEY: process.env.REACT_APP_ENCRYPTION_KEY || "default-key",
+  ENCRYPTION_KEY: import.meta.env.REACT_APP_ENCRYPTION_KEY || "default-key",
 };
 
 // 개발자 도구 감지 (선택사항)

@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import styles from "./EntertainDetailMobile.module.css";
 import loadingStyles from "../../styles/Loading.module.css";
 
-import { ReactComponent as KAKAO } from "../../assets/icons/kakao.svg";
+import KAKAO from "../../assets/icons/kakao.svg";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 
@@ -19,7 +19,7 @@ function EntertainDetailMobile() {
   const [entertainList, setEntertain] = useState(null);
 
   // API BASE & endpoint
-  const API_BASE = (process.env.REACT_APP_API_URL || "").replace(/\/+$/, "");
+  const API_BASE = (import.meta.env.REACT_APP_API_URL || "").replace(/\/+$/, "");
   const endpoint = `${API_BASE}/entertain/detail/${id}`;
 
   const [isLoading, setIsLoading] = useState(true);
@@ -306,7 +306,7 @@ function EntertainDetailMobile() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <KAKAO className={styles.sns_icon} />
+                      <img src={KAKAO} alt="카카오톡" className={styles.sns_icon} />
                     </a>
                   )}
                   {entertainList?.url && (

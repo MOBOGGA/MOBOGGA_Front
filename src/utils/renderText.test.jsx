@@ -37,7 +37,7 @@ test("주소만 링크로 바꾸고 끝의 문장부호는 링크에서 뺀다",
 });
 
 test("http, https 주소만 연다", () => {
-  const open = jest.spyOn(window, "open").mockImplementation(() => null);
+  const open = vi.spyOn(window, "open").mockImplementation(() => null);
   expect(openExternalUrl("javascript:alert(1)")).toBe(false);
   expect(openExternalUrl(" JavaScript:alert(1)")).toBe(false);
   expect(open).not.toHaveBeenCalled();
