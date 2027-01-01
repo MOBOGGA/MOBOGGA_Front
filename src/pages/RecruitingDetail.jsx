@@ -49,7 +49,7 @@ function RecruitingDetail() {
       setError(null);
 
       const response = await axios.get(
-        `${process.env.REACT_APP_API_URL}/recruiting/detail/${recruitingId}`
+        `${import.meta.env.REACT_APP_API_URL}/recruiting/detail/${recruitingId}`
       );
       if (response.data) {
         setRecruiting(response.data);
