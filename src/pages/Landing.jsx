@@ -29,8 +29,8 @@ function Landing() {
   const onClickGoogleStartBtn = () => {
     // 환경변수 체크
     if (
-      !process.env.REACT_APP_GOOGLE_AUTH_CLIENT_ID ||
-      !process.env.REACT_APP_GOOGLE_AUTH_REDIRECT_URI
+      !import.meta.env.REACT_APP_GOOGLE_AUTH_CLIENT_ID ||
+      !import.meta.env.REACT_APP_GOOGLE_AUTH_REDIRECT_URI
     ) {
       alert("로그인 설정에 문제가 있습니다. 관리자에게 문의해주세요.");
       return;
@@ -49,11 +49,11 @@ function Landing() {
       const authUrl = new URL("https://accounts.google.com/o/oauth2/v2/auth");
       authUrl.searchParams.append(
         "client_id",
-        process.env.REACT_APP_GOOGLE_AUTH_CLIENT_ID
+        import.meta.env.REACT_APP_GOOGLE_AUTH_CLIENT_ID
       );
       authUrl.searchParams.append(
         "redirect_uri",
-        process.env.REACT_APP_GOOGLE_AUTH_REDIRECT_URI
+        import.meta.env.REACT_APP_GOOGLE_AUTH_REDIRECT_URI
       );
       authUrl.searchParams.append("response_type", "id_token");
       authUrl.searchParams.append("scope", "email profile openid");

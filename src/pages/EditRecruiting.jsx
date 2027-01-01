@@ -167,8 +167,6 @@ function CreateRecruiting() {
         applicationUrl: src.applicationUrl ?? "", // ← applyUrl 대응
         photo: src.photo ?? null,
       };
-      console.log("data:", res.data);
-      console.log("Fetched recruiting data:", converted);
       setData((prev) => ({ ...prev, ...converted }));
     } catch (err) {
       if (err.response?.status === 401) {

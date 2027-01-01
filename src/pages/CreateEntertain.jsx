@@ -17,7 +17,7 @@ import POSTER from "../assets/Poster.svg";
 
 function CreateEntertain() {
   // eslint-disable-next-line
-  const API_BASE = (process.env.REACT_APP_API_URL || "").replace(/\/+$/, "");
+  const API_BASE = (import.meta.env.REACT_APP_API_URL || "").replace(/\/+$/, "");
 
   const navigate = useNavigate();
   // eslint-disable-next-line

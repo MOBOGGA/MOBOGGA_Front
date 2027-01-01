@@ -50,7 +50,7 @@ export const ServerStatusProvider = ({ children }) => {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 5000); // 5초 타임아웃
 
-      const response = await fetch(`${process.env.REACT_APP_API_URL}/main`, {
+      const response = await fetch(`${import.meta.env.REACT_APP_API_URL}/main`, {
         method: "GET",
         signal: controller.signal,
         cache: "no-cache",

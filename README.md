@@ -21,11 +21,10 @@ Mobogga는 대학 및 지역 커뮤니티의 공연, 이벤트, 동아리 모집
 
 - React 19.1.0
 - React Router DOM 7.5.3
-- React Scripts 5.0.1
+- Vite 8
 
 ### 상태 관리
 
-- Recoil 0.7.7
 - Zustand 5.0.7
 
 ### 스타일링 & UI
@@ -44,7 +43,6 @@ Mobogga는 대학 및 지역 커뮤니티의 공연, 이벤트, 동아리 모집
 src/
 ├── api/              # API 통신 모듈
 ├── assets/           # 이미지, 아이콘 등 정적 파일
-├── atom/             # Recoil 전역 상태
 ├── components/       # 재사용 가능한 컴포넌트
 │   ├── ClubDetail/   # 동아리 상세 컴포넌트
 │   ├── Dropdown/     # 드롭다운 컴포넌트
@@ -61,7 +59,6 @@ src/
 ├── styles/           # 전역 스타일
 └── utils/            # 유틸리티 함수
     ├── apiClient.js      # API 클라이언트
-    ├── tokenManager.js   # 토큰 관리
     └── security.js       # 보안 관련
 ```
 
@@ -69,7 +66,7 @@ src/
 
 ### 필수 요구사항
 
-- Node.js (권장: v16 이상)
+- Node.js 20.19 이상 (22 이상은 22.12부터, 권장: v22)
 - npm 또는 yarn
 
 ### 설치 및 실행
@@ -91,9 +88,11 @@ npm start
 # 프로덕션 빌드
 npm run build
 
-# 테스트 실행
+# 테스트 실행 (Vitest)
 npm test
 ```
+
+JSX가 들어가는 파일은 확장자를 `.jsx`로 만듭니다.
 
 개발 서버는 기본적으로 [http://localhost:3000](http://localhost:3000)에서 실행됩니다.
 

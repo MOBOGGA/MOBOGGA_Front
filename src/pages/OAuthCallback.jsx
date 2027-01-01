@@ -30,7 +30,7 @@ const OAuthCallback = () => {
 
         // 백엔드 API로 토큰 교환 요청
         const response = await fetch(
-          `${process.env.REACT_APP_API_URL}/api/oauth/google/token`,
+          `${import.meta.env.REACT_APP_API_URL}/api/oauth/google/token`,
           {
             method: "POST",
             headers: {

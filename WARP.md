@@ -16,14 +16,14 @@ npm install
 npm start
 
 # Build for production
-npm build
+npm run build
 
 # Run tests
 npm test
 ```
 
 ### Testing
-- Uses React Testing Library with Jest
+- Uses React Testing Library with Vitest
 - Test files use `.test.js` or `.spec.js` extensions
 - Run tests with `npm test`
 
@@ -32,7 +32,6 @@ npm test
 ### State Management
 This codebase is in the middle of migrating from localStorage-based auth to a centralized Zustand store:
 - **Zustand store** (`src/stores/authStore.js`): Primary auth state management using sessionStorage
-- **Recoil** (`src/atom/atom.js`): Legacy session state (minimal usage)
 - **useAuth hook** (`src/hooks/useAuth.js`): Backward-compatible wrapper around Zustand store
 
 **IMPORTANT: Authentication Migration**
@@ -48,7 +47,7 @@ This codebase is in the middle of migrating from localStorage-based auth to a ce
 - Base URL configured via `REACT_APP_API_URL` environment variable
 
 ### Routing Structure
-Main routes defined in `src/App.js`:
+Main routes defined in `src/App.jsx`:
 - `/` - Landing page
 - `/main` - Main page with show listings
 - `/show/:showId` - Show detail page
@@ -68,7 +67,7 @@ Main routes defined in `src/App.js`:
 - **Modals** (`src/components/modal/`): Reusable modal components
 
 ### Context Providers
-- **ServerStatusProvider** (`src/contexts/ServerStatusContext.js`): Monitors server health and displays connection issues
+- **ServerStatusProvider** (`src/contexts/ServerStatusContext.jsx`): Monitors server health and displays connection issues
 - Wraps the entire app to handle network errors gracefully
 
 ### Authentication Flow
@@ -119,6 +118,7 @@ Co-Authored-By: Warp <agent@warp.dev>
 ```
 
 ### Code Style
+- Files containing JSX use the `.jsx` extension (required by Vite)
 - React functional components with hooks
 - CSS Modules for styling (`.module.css` files)
 - Mobile-first responsive design (breakpoint at 768px/600px)

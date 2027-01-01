@@ -19,7 +19,7 @@ function EntertainDetail() {
   const [entertainList, setEntertain] = useState(null);
 
   // API BASE & endpoint
-  const API_BASE = (process.env.REACT_APP_API_URL || "").replace(/\/+$/, "");
+  const API_BASE = (import.meta.env.REACT_APP_API_URL || "").replace(/\/+$/, "");
   const endpoint = `${API_BASE}/entertain/detail/${id}`;
 
   const [isLoading, setIsLoading] = useState(true);
